@@ -38,4 +38,9 @@
     <string name="connected">Tilkopla</string>
     <string name="mic_assistant">Søk med mikrofonen</string>
     <string name="keyboard_assistant">Søk med tastaturet</string>
+    <string name="program_title_with_episode_info">%1$s · %2$s</string>
+    <string name="program_season">S%1$s</string>
+    <string name="program_episode">E%1$s</string>
+    <string name="move_left">Flytt til venstre</string>
+    <string name="move_right">Flytt til høgre</string>
 </resources>
