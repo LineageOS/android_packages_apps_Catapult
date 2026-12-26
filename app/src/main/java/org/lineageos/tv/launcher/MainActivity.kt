@@ -41,6 +41,7 @@ import org.lineageos.tv.launcher.ext.favoriteApps
 import org.lineageos.tv.launcher.ext.getIcon
 import org.lineageos.tv.launcher.ext.homeRoleRequestDialogDismissed
 import org.lineageos.tv.launcher.ext.roleCanBeRequested
+import org.lineageos.tv.launcher.ext.startDevelopmentSettingsIfEnabled
 import org.lineageos.tv.launcher.model.AppInfo
 import org.lineageos.tv.launcher.model.InternalChannel
 import org.lineageos.tv.launcher.model.MainRowItem
@@ -190,6 +191,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         settingButton.setOnClickListener {
             startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
         }
+        settingButton.setOnLongClickListener { startDevelopmentSettingsIfEnabled() }
 
         notificationCountTextView.setOnClickListener {
             startActivity(Intent(this@MainActivity, SystemOptionsActivity::class.java))

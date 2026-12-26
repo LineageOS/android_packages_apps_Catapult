@@ -5,11 +5,13 @@
 
 package org.lineageos.tv.launcher.ext
 
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import android.provider.Settings
 import android.util.TypedValue
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
@@ -28,6 +30,23 @@ fun Context.getAttributeResourceId(@AttrRes attribute: Int) = resolveAttribute(a
 fun Context.getAttributeColor(@AttrRes attribute: Int) = resolveAttribute(attribute).let {
     require(it.isColorType)
     it.data
+}
+
+fun Context.startDevelopmentSettingsIfEnabled(): Boolean {
+    if (Settings.Global.getInt(
+            contentResolver,
+            Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+            0
+        ) == 0
+    ) {
+        return false
+    }
+    return try {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    }
 }
 
 fun Context.batteryStatusFlow(): Flow<BatteryInfo?> = callbackFlow {
